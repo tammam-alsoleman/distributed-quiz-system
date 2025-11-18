@@ -3,11 +3,11 @@ package org.example.shared;
 import java.rmi.Remote;
 import java.rmi.RemoteException;
 
-
 public interface IQuizService extends Remote {
-    String getRandomQuestion() throws RemoteException;
-    String submitAnswer(String studentName, String answer) throws RemoteException;
 
-    // Combined authentication + callback registration
-    String authenticateStudent(String studentName, IClientCallback callback) throws RemoteException;
+    void login(String name, IClientCallback clientCallback) throws RemoteException;
+
+    String getQuestion() throws RemoteException;
+
+    String submitAnswer(String name, String questionText, String answer) throws RemoteException;
 }
