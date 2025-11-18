@@ -5,12 +5,9 @@ import java.rmi.RemoteException;
 
 
 public interface IQuizService extends Remote {
+    String getRandomQuestion() throws RemoteException;
+    String submitAnswer(String studentName, String answer) throws RemoteException;
 
-    public String getRandomQuestion() throws RemoteException;
-
-    public String submitAnswer(String studentName, String answer) throws RemoteException;
-
-    public String getLeaderboard() throws RemoteException;
-
-    public String authenticateStudent(String studentName) throws RemoteException;
+    // Combined authentication + callback registration
+    String authenticateStudent(String studentName, IClientCallback callback) throws RemoteException;
 }
